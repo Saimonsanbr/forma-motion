@@ -1,0 +1,6 @@
+/target
+/output
+/references
+*.mp4
+*.glb
+.DS_Store

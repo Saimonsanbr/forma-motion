@@ -1,0 +1,407 @@
+{
+  "duration": 6.0,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "sky": {
+    "top": [0.14, 0.45, 0.90],
+    "horizon": [0.66, 0.85, 0.99],
+    "ground": [0.26, 0.24, 0.18]
+  },
+  "light": {
+    "sun_dir": [0.55, 0.80, 0.45],
+    "sun_color": [1.0, 0.96, 0.88],
+    "sun_intensity": 2.7,
+    "ambient_intensity": 0.60,
+    "shadow_extent": 14.0
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 1.8,
+      "label": "S1 APPROACH",
+      "camera": {
+        "mode": "dolly",
+        "from": [2.2, 2.0, 4.6],
+        "to": [1.8, 1.85, 3.3],
+        "target": { "node": "hero_torso", "offset": [0.0, 0.25, 0.0] },
+        "fov": 44.0,
+        "easing": "ease_in_out"
+      }
+    },
+    {
+      "start": 1.8,
+      "end": 4.1,
+      "label": "S2 IK REACH",
+      "camera": {
+        "mode": "dolly",
+        "from": [2.1, 1.85, 2.3],
+        "to": [1.6, 1.75, 1.6],
+        "target": [0.4, 1.45, 0.55],
+        "fov": 42.0,
+        "fov_to": 36.0,
+        "easing": "ease_in_out"
+      }
+    },
+    {
+      "start": 4.1,
+      "end": 6.0,
+      "label": "S3 DINO PANIC",
+      "camera": {
+        "mode": "dolly",
+        "from": [0.3, 1.9, 3.6],
+        "to": [-0.5, 2.1, 4.2],
+        "target": { "node": "hero_head", "offset": [0.0, 0.1, -0.4] },
+        "fov": 44.0,
+        "fov_to": 48.0,
+        "easing": "ease_out",
+        "shake": 0.045
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "look_at",
+      "node": "hero_head",
+      "target": { "node": "magic_orb", "offset": [0.0, 0.0, 0.0] },
+      "weight": 1.0,
+      "start": 1.4,
+      "end": 4.1,
+      "blend_time": 0.25
+    },
+    {
+      "kind": "ik_2bone",
+      "upper": "hero_arm_r_upper",
+      "lower": "hero_arm_r_lower",
+      "upper_len": 0.52,
+      "lower_len": 0.52,
+      "target": { "node": "magic_orb", "offset": [0.0, 0.0, 0.0] },
+      "pole": [0.7, -0.5, -0.5],
+      "weight": 1.0,
+      "start": 1.9,
+      "end": 4.2,
+      "blend_time": 0.35
+    },
+    {
+      "kind": "look_at",
+      "node": "hero_head",
+      "target": { "node": "dino_head", "offset": [0.0, 0.0, 0.0] },
+      "weight": 0.85,
+      "start": 4.2,
+      "end": 6.0,
+      "blend_time": 0.2
+    }
+  ],
+  "nodes": [
+    {
+      "name": "ground",
+      "mesh": { "type": "plane", "size": [60.0, 60.0] },
+      "material": { "color": [0.44, 0.58, 0.30], "roughness": 0.88 }
+    },
+    {
+      "name": "road",
+      "mesh": { "type": "box", "size": [3.4, 0.06, 28.0] },
+      "position": [0.0, 0.03, 0.0],
+      "material": { "color": [0.74, 0.62, 0.44], "roughness": 0.85 }
+    },
+    {
+      "name": "volcano",
+      "mesh": { "type": "cone", "radius": 9.5, "height": 11.0, "segs": 14 },
+      "position": [-2.0, 5.5, -18.0],
+      "material": { "color": [0.42, 0.36, 0.30], "roughness": 0.92 }
+    },
+    {
+      "name": "tree1_trunk",
+      "mesh": { "type": "box", "size": [0.45, 2.2, 0.45] },
+      "position": [-3.4, 1.1, -2.5],
+      "material": { "color": [0.42, 0.26, 0.14], "roughness": 0.85 }
+    },
+    {
+      "name": "tree1_leaves",
+      "parent": "tree1_trunk",
+      "mesh": { "type": "box", "size": [1.9, 1.7, 1.9] },
+      "position": [0.0, 1.6, 0.0],
+      "material": { "color": [0.22, 0.56, 0.24], "roughness": 0.75 }
+    },
+
+    {
+      "name": "magic_orb",
+      "mesh": { "type": "sphere", "radius": 0.18, "segs": 20 },
+      "position": [0.72, 1.48, 0.92],
+      "material": {
+        "color": [0.20, 0.88, 1.0],
+        "emissive": [0.15, 0.85, 1.0],
+        "emissive_strength": 2.2,
+        "roughness": 0.2
+      },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "position",
+          "axis": 1,
+          "amplitude": 0.24,
+          "freq": 0.75
+        },
+        {
+          "kind": "oscillate",
+          "prop": "position",
+          "axis": 0,
+          "amplitude": 0.12,
+          "freq": 0.5,
+          "phase": 1.2
+        }
+      ]
+    },
+
+    {
+      "name": "hero_root",
+      "position": [0.0, 0.0, 2.4],
+      "rotation": [0.0, 0.0, 0.0],
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [0.0, 0.0, 2.2] },
+            { "t": 1.6, "value": [0.0, 0.0, 0.4], "easing": "ease_in_out" },
+            { "t": 4.2, "value": [0.0, 0.0, 0.4], "easing": "linear" },
+            { "t": 4.5, "value": [0.0, 0.45, 0.7], "easing": "ease_out" },
+            { "t": 4.85, "value": [0.0, 0.0, 0.9], "easing": "ease_in" }
+          ]
+        },
+        {
+          "kind": "oscillate",
+          "prop": "position",
+          "axis": 1,
+          "amplitude": 0.04,
+          "freq": 4.0,
+          "start": 0.0,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "name": "hero_torso",
+      "parent": "hero_root",
+      "mesh": { "type": "box", "size": [0.84, 0.94, 0.44] },
+      "position": [0.0, 1.24, 0.0],
+      "material": { "color": [0.16, 0.42, 0.86], "roughness": 0.6 }
+    },
+    {
+      "name": "hero_head",
+      "parent": "hero_torso",
+      "mesh": { "type": "box", "size": [0.58, 0.58, 0.56] },
+      "position": [0.0, 0.78, 0.0],
+      "material": { "color": [0.86, 0.64, 0.46], "roughness": 0.55 }
+    },
+    {
+      "name": "hero_hair",
+      "parent": "hero_head",
+      "mesh": { "type": "box", "size": [0.62, 0.16, 0.60] },
+      "position": [0.0, 0.28, -0.02],
+      "material": { "color": [0.14, 0.10, 0.08], "roughness": 0.8 }
+    },
+    {
+      "name": "hero_face_decal",
+      "parent": "hero_head",
+      "mesh": { "type": "quad", "size": [0.52, 0.52] },
+      "position": [0.0, -0.01, 0.292],
+      "material": { "color": [1.0, 1.0, 1.0], "unlit": true },
+      "face_keys": [
+        { "t": 0.0, "face": "neutral" },
+        { "t": 1.5, "face": "surprised" },
+        { "t": 2.4, "face": "happy" },
+        { "t": 4.15, "face": "scared" }
+      ]
+    },
+
+    {
+      "name": "hero_arm_r_upper",
+      "parent": "hero_torso",
+      "mesh": { "type": "box", "size": [0.28, 0.52, 0.28] },
+      "position": [0.58, 0.42, 0.0],
+      "pivot": [0.0, 0.26, 0.0],
+      "material": { "color": [0.16, 0.42, 0.86], "roughness": 0.6 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 28.0,
+          "freq": 2.0,
+          "start": 0.0,
+          "end": 1.6
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 4.2, "value": [0.0, 0.0, 0.0] },
+            { "t": 4.5, "value": [0.0, 0.0, 155.0], "easing": "ease_out_back" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hero_arm_r_lower",
+      "parent": "hero_arm_r_upper",
+      "mesh": { "type": "box", "size": [0.25, 0.52, 0.25] },
+      "position": [0.0, -0.26, 0.0],
+      "pivot": [0.0, 0.26, 0.0],
+      "material": { "color": [0.86, 0.64, 0.46], "roughness": 0.55 }
+    },
+    {
+      "name": "hero_hand_r",
+      "parent": "hero_arm_r_lower",
+      "mesh": { "type": "sphere", "radius": 0.14, "segs": 14 },
+      "position": [0.0, -0.28, 0.0],
+      "material": { "color": [0.86, 0.64, 0.46], "roughness": 0.55 }
+    },
+
+    {
+      "name": "hero_arm_l_upper",
+      "parent": "hero_torso",
+      "mesh": { "type": "box", "size": [0.28, 0.52, 0.28] },
+      "position": [-0.58, 0.42, 0.0],
+      "pivot": [0.0, 0.26, 0.0],
+      "material": { "color": [0.16, 0.42, 0.86], "roughness": 0.6 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 28.0,
+          "freq": 2.0,
+          "phase": 3.14159,
+          "start": 0.0,
+          "end": 1.6
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 4.2, "value": [0.0, 0.0, 0.0] },
+            { "t": 4.5, "value": [0.0, 0.0, -155.0], "easing": "ease_out_back" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hero_arm_l_lower",
+      "parent": "hero_arm_l_upper",
+      "mesh": { "type": "box", "size": [0.25, 0.52, 0.25] },
+      "position": [0.0, -0.26, 0.0],
+      "pivot": [0.0, 0.26, 0.0],
+      "material": { "color": [0.86, 0.64, 0.46], "roughness": 0.55 }
+    },
+
+    {
+      "name": "hero_leg_l",
+      "parent": "hero_torso",
+      "mesh": { "type": "box", "size": [0.36, 0.78, 0.36] },
+      "position": [-0.21, -0.48, 0.0],
+      "pivot": [0.0, 0.36, 0.0],
+      "material": { "color": [0.26, 0.24, 0.22], "roughness": 0.75 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 34.0,
+          "freq": 2.0,
+          "start": 0.0,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "name": "hero_leg_r",
+      "parent": "hero_torso",
+      "mesh": { "type": "box", "size": [0.36, 0.78, 0.36] },
+      "position": [0.21, -0.48, 0.0],
+      "pivot": [0.0, 0.36, 0.0],
+      "material": { "color": [0.26, 0.24, 0.22], "roughness": 0.75 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 34.0,
+          "freq": 2.0,
+          "phase": 3.14159,
+          "start": 0.0,
+          "end": 1.6
+        }
+      ]
+    },
+
+    {
+      "name": "dino_root",
+      "position": [-1.2, 0.0, -7.5],
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [-1.2, 0.0, -7.5] },
+            { "t": 3.9, "value": [-1.2, 0.0, -7.5], "easing": "linear" },
+            { "t": 4.6, "value": [-0.9, 0.0, -1.6], "easing": "ease_out_back" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dino_torso",
+      "parent": "dino_root",
+      "mesh": { "type": "box", "size": [1.35, 1.5, 0.8] },
+      "position": [0.0, 1.65, 0.0],
+      "material": { "color": [0.24, 0.64, 0.22], "roughness": 0.65 }
+    },
+    {
+      "name": "dino_head",
+      "parent": "dino_torso",
+      "mesh": { "type": "box", "size": [0.86, 0.82, 0.84] },
+      "position": [0.0, 1.15, 0.0],
+      "material": { "color": [0.28, 0.70, 0.24], "roughness": 0.6 }
+    },
+    {
+      "name": "dino_face",
+      "parent": "dino_head",
+      "mesh": { "type": "quad", "size": [0.76, 0.76] },
+      "position": [0.0, 0.0, 0.43],
+      "material": { "color": [1.0, 1.0, 1.0], "face": "angry", "unlit": true }
+    },
+    {
+      "name": "dino_arm_l",
+      "parent": "dino_torso",
+      "mesh": { "type": "box", "size": [0.42, 1.1, 0.42] },
+      "position": [-0.90, 0.45, 0.0],
+      "pivot": [0.0, 0.45, 0.0],
+      "rotation": [0.0, 0.0, -145.0],
+      "material": { "color": [0.24, 0.64, 0.22], "roughness": 0.65 }
+    },
+    {
+      "name": "dino_arm_r",
+      "parent": "dino_torso",
+      "mesh": { "type": "box", "size": [0.42, 1.1, 0.42] },
+      "position": [0.90, 0.45, 0.0],
+      "pivot": [0.0, 0.45, 0.0],
+      "rotation": [0.0, 0.0, 145.0],
+      "material": { "color": [0.24, 0.64, 0.22], "roughness": 0.65 }
+    },
+    {
+      "name": "dino_leg_l",
+      "parent": "dino_torso",
+      "mesh": { "type": "box", "size": [0.54, 1.0, 0.54] },
+      "position": [-0.36, -1.1, 0.0],
+      "material": { "color": [0.20, 0.54, 0.18], "roughness": 0.7 }
+    },
+    {
+      "name": "dino_leg_r",
+      "parent": "dino_torso",
+      "mesh": { "type": "box", "size": [0.54, 1.0, 0.54] },
+      "position": [0.36, -1.1, 0.0],
+      "material": { "color": [0.20, 0.54, 0.18], "roughness": 0.7 }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "forma-motion"
+version = "0.2.0"
+edition = "2021"
+description = "Lightweight headless 3D animation & rendering engine in Rust (wgpu) built for AI agents"
+
+[dependencies]
+anyhow = "1"
+bytemuck = { version = "1.21", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+glam = { version = "0.29", features = ["serde", "bytemuck"] }
+gltf = "1.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wgpu = "24"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

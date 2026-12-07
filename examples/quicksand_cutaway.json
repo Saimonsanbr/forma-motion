@@ -1,0 +1,183 @@
+{
+  "duration": 4.0,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "sky": {
+    "top": [0.06, 0.08, 0.16],
+    "horizon": [0.88, 0.42, 0.18],
+    "ground": [0.16, 0.12, 0.08]
+  },
+  "light": {
+    "sun_dir": [0.15, 0.18, -0.96],
+    "sun_color": [1.0, 0.72, 0.42],
+    "sun_intensity": 3.4,
+    "ambient_intensity": 0.45,
+    "shadow_extent": 10.0
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "label": "S1 SURFACE",
+      "camera": {
+        "mode": "dolly",
+        "from": [0.0, 2.3, 4.4],
+        "to": [0.4, 2.0, 3.4],
+        "target": [0.0, 1.4, 0.0],
+        "fov": 42.0,
+        "easing": "ease_in_out"
+      }
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "label": "S2 CUTAWAY",
+      "camera": {
+        "mode": "orbit",
+        "target": [0.0, 0.7, 0.0],
+        "radius": 4.2,
+        "radius_to": 3.8,
+        "az_start": -18.0,
+        "az_end": 22.0,
+        "el": 8.0,
+        "fov": 42.0,
+        "easing": "ease_in_out"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "name": "sand_block",
+      "mesh": { "type": "box", "size": [3.2, 2.0, 2.2] },
+      "position": [0.0, 0.0, 0.0],
+      "material": {
+        "color": [0.56, 0.44, 0.28],
+        "alpha": 0.48,
+        "roughness": 0.35
+      }
+    },
+    {
+      "name": "sand_rim",
+      "mesh": { "type": "cylinder", "radius": 0.55, "height": 0.14, "segs": 24 },
+      "position": [0.0, 1.02, 0.0],
+      "material": { "color": [0.48, 0.38, 0.24], "roughness": 0.25 }
+    },
+    {
+      "name": "hazmat_root",
+      "position": [0.0, 0.05, 0.0],
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [0.0, 0.35, 0.0] },
+            { "t": 2.2, "value": [0.0, -0.10, 0.0], "easing": "ease_in_out" },
+            { "t": 4.0, "value": [0.0, 0.05, 0.0], "easing": "ease_out" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hazmat_torso",
+      "parent": "hazmat_root",
+      "mesh": { "type": "cylinder", "radius": 0.30, "height": 0.90, "segs": 20 },
+      "position": [0.0, 1.25, 0.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 }
+    },
+    {
+      "name": "hazmat_stripe",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "cylinder", "radius": 0.315, "height": 0.12, "segs": 20 },
+      "position": [0.0, 0.05, 0.0],
+      "material": { "color": [0.92, 0.94, 0.96], "roughness": 0.3 }
+    },
+    {
+      "name": "hazmat_head",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "sphere", "radius": 0.26, "segs": 20 },
+      "position": [0.0, 0.66, 0.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 }
+    },
+    {
+      "name": "hazmat_mask",
+      "parent": "hazmat_head",
+      "mesh": { "type": "cylinder", "radius": 0.12, "height": 0.22, "segs": 16 },
+      "position": [0.0, -0.02, 0.20],
+      "rotation": [90.0, 0.0, 0.0],
+      "material": { "color": [0.10, 0.11, 0.12], "roughness": 0.35 }
+    },
+    {
+      "name": "hazmat_arm_l",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "cylinder", "radius": 0.11, "height": 0.80, "segs": 16 },
+      "position": [-0.34, 0.32, 0.0],
+      "pivot": [0.0, 0.36, 0.0],
+      "rotation": [0.0, 0.0, -70.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 2,
+          "amplitude": 26.0,
+          "freq": 1.6
+        }
+      ]
+    },
+    {
+      "name": "hazmat_arm_r",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "cylinder", "radius": 0.11, "height": 0.80, "segs": 16 },
+      "position": [0.34, 0.32, 0.0],
+      "pivot": [0.0, 0.36, 0.0],
+      "rotation": [0.0, 0.0, 120.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 2,
+          "amplitude": 28.0,
+          "freq": 1.8,
+          "phase": 1.5
+        }
+      ]
+    },
+    {
+      "name": "hazmat_leg_l",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "cylinder", "radius": 0.12, "height": 0.85, "segs": 16 },
+      "position": [-0.14, -0.45, 0.0],
+      "pivot": [0.0, 0.38, 0.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 14.0,
+          "freq": 2.2
+        }
+      ]
+    },
+    {
+      "name": "hazmat_leg_r",
+      "parent": "hazmat_torso",
+      "mesh": { "type": "cylinder", "radius": 0.12, "height": 0.85, "segs": 16 },
+      "position": [0.14, -0.45, 0.0],
+      "pivot": [0.0, 0.38, 0.0],
+      "material": { "color": [0.95, 0.62, 0.08], "roughness": 0.4 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 14.0,
+          "freq": 2.2,
+          "phase": 3.14159
+        }
+      ]
+    }
+  ]
+}
