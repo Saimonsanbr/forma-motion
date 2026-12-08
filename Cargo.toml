@@ -1,10 +1,11 @@
 [package]
 name = "forma-motion"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Lightweight headless 3D animation & rendering engine in Rust (wgpu) built for AI agents"
 
 [dependencies]
+ab_glyph = "0.2"
 anyhow = "1"
 bytemuck = { version = "1.21", features = ["derive"] }
 clap = { version = "4", features = ["derive"] }

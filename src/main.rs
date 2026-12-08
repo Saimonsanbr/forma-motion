@@ -1,6 +1,7 @@
 mod anim;
 mod geometry;
 mod output;
+mod overlay;
 mod renderer;
 mod scene;
 mod texture;
@@ -64,6 +65,9 @@ enum Commands {
         height: Option<u32>,
         #[arg(long)]
         fps: Option<u32>,
+        /// Optional audio file (mp3/wav/m4a) to mux into the output MP4
+        #[arg(long)]
+        audio: Option<PathBuf>,
     },
 }
 
@@ -114,13 +118,32 @@ fn main() -> Result<()> {
             width,
             height,
             fps,
+            audio,
         } => {
             let (def, base_dir) = load_scene(&scene_path)?;
             let w = width.unwrap_or(def.width);
             let h = height.unwrap_or(def.height);
             let f = fps.unwrap_or(def.fps);
+            let resolved_audio: Option<PathBuf> = audio.or_else(|| {
+                def.audio.as_ref().map(|a| {
+                    let p = Path::new(a);
+                    if p.is_absolute() {
+                        p.to_path_buf()
+                    } else {
+                        base_dir.join(p)
+                    }
+                })
+            });
             let mut renderer = HeadlessRenderer::new(&def, &base_dir, w, h)?;
-            output::render_video_ffmpeg(&mut renderer, &def, w, h, f, &out)?;
+            output::render_video_ffmpeg(
+                &mut renderer,
+                &def,
+                w,
+                h,
+                f,
+                &out,
+                resolved_audio.as_deref(),
+            )?;
         }
     }
 

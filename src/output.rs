@@ -109,6 +109,7 @@ pub fn render_video_ffmpeg(
     height: u32,
     fps: u32,
     out_path: &Path,
+    audio_path: Option<&Path>,
 ) -> Result<()> {
     let t0 = Instant::now();
     let total_frames = ((scene.duration * fps as f32).round() as u32).max(1);
@@ -144,13 +145,23 @@ pub fn render_video_ffmpeg(
         &fps_arg,
         "-i",
         "-",
-    ])
-    .args(&encoder_args)
-    .args(["-pix_fmt", "yuv420p", "-movflags", "+faststart"])
-    .arg(out_path)
-    .stdin(Stdio::piped())
-    .stdout(Stdio::null())
-    .stderr(Stdio::inherit());
+    ]);
+
+    if let Some(audio) = audio_path {
+        cmd.arg("-i").arg(audio);
+    }
+
+    cmd.args(&encoder_args)
+        .args(["-pix_fmt", "yuv420p", "-movflags", "+faststart"]);
+
+    if audio_path.is_some() {
+        cmd.args(["-c:a", "aac", "-b:a", "192k", "-shortest"]);
+    }
+
+    cmd.arg(out_path)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::inherit());
 
     let mut child = cmd
         .spawn()

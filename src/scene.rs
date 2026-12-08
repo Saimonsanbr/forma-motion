@@ -20,6 +20,18 @@ pub struct SceneDef {
     pub nodes: Vec<NodeDef>,
     #[serde(default)]
     pub constraints: Vec<ConstraintDef>,
+    /// Optional Picture-in-Picture sub-scenes composited onto the main frame.
+    #[serde(default)]
+    pub pip: Vec<PipDef>,
+    /// Optional 2D broadcast/Shorts overlays (badges, banners, scrolling ticker, captions).
+    #[serde(default)]
+    pub overlays: Vec<OverlayDef>,
+    /// Optional TrueType font path (.ttf) for overlays; auto-discovers system bold font if omitted.
+    #[serde(default)]
+    pub font: Option<String>,
+    /// Optional audio track path to mux into MP4 output during `render`.
+    #[serde(default)]
+    pub audio: Option<String>,
 }
 
 fn default_duration() -> f32 {
@@ -442,4 +454,135 @@ fn default_blend() -> f32 {
 }
 fn default_pole() -> [f32; 3] {
     [0.0, 0.0, -1.0]
+}
+
+/// Picture-in-Picture sub-scene rendered on GPU and composited into `rect` ([x, y, w, h] in 0..1).
+#[derive(Debug, Clone, Deserialize)]
+pub struct PipDef {
+    pub scene: String,
+    /// Normalized rectangle [x, y, width, height] in 0..1 screen coordinates.
+    pub rect: [f32; 4],
+    #[serde(default)]
+    pub start: Option<f32>,
+    #[serde(default)]
+    pub end: Option<f32>,
+    /// Optional offset added to the PiP timeline relative to `start`.
+    #[serde(default)]
+    pub time_offset: f32,
+    #[serde(default = "default_true")]
+    pub loop_video: bool,
+    #[serde(default = "default_pip_border")]
+    pub border: u32,
+    #[serde(default = "default_white")]
+    pub border_color: [f32; 3],
+    /// Optional small HUD label in bottom-left of the PiP box (e.g. dashcam timestamp).
+    #[serde(default)]
+    pub label: Option<String>,
+}
+
+fn default_true() -> bool {
+    true
+}
+fn default_pip_border() -> u32 {
+    3
+}
+fn default_white() -> [f32; 3] {
+    [0.95, 0.96, 0.98]
+}
+fn default_black() -> [f32; 3] {
+    [0.06, 0.07, 0.09]
+}
+fn default_red() -> [f32; 3] {
+    [0.86, 0.08, 0.08]
+}
+fn default_font_size() -> f32 {
+    0.03
+}
+fn default_ticker_speed() -> f32 {
+    0.32
+}
+
+/// 2D broadcast & Shorts overlays composited cleanly with TrueType text.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum OverlayDef {
+    /// Colored badge box (e.g. pulsing red LIVE indicator).
+    Badge {
+        text: String,
+        x: f32,
+        y: f32,
+        #[serde(default = "default_font_size")]
+        font_size: f32,
+        #[serde(default = "default_red")]
+        bg: [f32; 3],
+        #[serde(default = "default_white")]
+        fg: [f32; 3],
+        #[serde(default)]
+        pulse_dot: bool,
+        #[serde(default)]
+        start: Option<f32>,
+        #[serde(default)]
+        end: Option<f32>,
+    },
+    /// Full-width headline bar with optional left accent tag (e.g. URGENTE / BREAKING NEWS).
+    Banner {
+        text: String,
+        y: f32,
+        height: f32,
+        #[serde(default = "default_font_size")]
+        font_size: f32,
+        #[serde(default = "default_white")]
+        bg: [f32; 3],
+        #[serde(default = "default_black")]
+        fg: [f32; 3],
+        #[serde(default)]
+        tag: Option<String>,
+        #[serde(default = "default_red")]
+        tag_bg: [f32; 3],
+        #[serde(default = "default_white")]
+        tag_fg: [f32; 3],
+        #[serde(default)]
+        start: Option<f32>,
+        #[serde(default)]
+        end: Option<f32>,
+    },
+    /// Scrolling news marquee ticker along the bottom of the screen.
+    Ticker {
+        text: String,
+        y: f32,
+        height: f32,
+        #[serde(default = "default_font_size")]
+        font_size: f32,
+        #[serde(default = "default_black")]
+        bg: [f32; 3],
+        #[serde(default = "default_white")]
+        fg: [f32; 3],
+        /// Scroll speed in screen-widths per second.
+        #[serde(default = "default_ticker_speed")]
+        speed: f32,
+        /// Optional fixed clock prefix box on the left (e.g. "14:22").
+        #[serde(default)]
+        clock: Option<String>,
+        #[serde(default = "default_red")]
+        clock_bg: [f32; 3],
+        #[serde(default)]
+        start: Option<f32>,
+        #[serde(default)]
+        end: Option<f32>,
+    },
+    /// Centered timed subtitle with outline stroke (TikTok/Shorts style).
+    Caption {
+        text: String,
+        y: f32,
+        #[serde(default = "default_font_size")]
+        font_size: f32,
+        #[serde(default = "default_white")]
+        fg: [f32; 3],
+        #[serde(default = "default_black")]
+        outline: [f32; 3],
+        #[serde(default)]
+        start: Option<f32>,
+        #[serde(default)]
+        end: Option<f32>,
+    },
 }

@@ -10,7 +10,8 @@ use crate::anim::{
     EvaluatedCamera,
 };
 use crate::geometry::{build_mesh, SkinnedRigData, Vertex, MAX_JOINTS};
-use crate::scene::{MaterialDef, NodeDef, SceneDef};
+use crate::overlay::{composite_pip, OverlayEngine};
+use crate::scene::{MaterialDef, NodeDef, PipDef, SceneDef};
 use crate::texture::{generate_face_decal, load_png_rgba, make_white_1x1, FACE_NAMES};
 
 const SHADOW_SIZE: u32 = 2048;
@@ -61,6 +62,16 @@ pub struct FrameResult {
     pub camera: EvaluatedCamera,
 }
 
+struct ActivePip {
+    def: PipDef,
+    scene: SceneDef,
+    renderer: HeadlessRenderer,
+    px_x: i32,
+    px_y: i32,
+    px_w: u32,
+    px_h: u32,
+}
+
 pub struct HeadlessRenderer {
     device: wgpu::Device,
     queue: wgpu::Queue,
@@ -91,6 +102,8 @@ pub struct HeadlessRenderer {
     alpha_pipeline: wgpu::RenderPipeline,
 
     meshes: Vec<GpuMesh>,
+    pips: Vec<ActivePip>,
+    overlay_engine: Option<OverlayEngine>,
 }
 
 fn srgb_to_linear(c: [f32; 3]) -> [f32; 3] {
@@ -699,6 +712,45 @@ impl HeadlessRenderer {
             cache: None,
         });
 
+        // Initialize optional 2D TrueType overlay engine & PiP sub-renderers
+        let needs_overlay = !scene.overlays.is_empty()
+            || scene.pip.iter().any(|p| p.label.is_some());
+        let overlay_engine = if needs_overlay {
+            Some(OverlayEngine::new(scene.font.as_deref(), base_dir)?)
+        } else {
+            None
+        };
+
+        let mut pips = Vec::new();
+        for pip_def in &scene.pip {
+            let pip_path = if Path::new(&pip_def.scene).is_absolute() {
+                Path::new(&pip_def.scene).to_path_buf()
+            } else {
+                base_dir.join(&pip_def.scene)
+            };
+            let pip_raw = std::fs::read_to_string(&pip_path)
+                .map_err(|e| anyhow!("failed to read PiP scene {}: {}", pip_path.display(), e))?;
+            let pip_scene: SceneDef = serde_json::from_str(&pip_raw)
+                .map_err(|e| anyhow!("failed to parse PiP scene {}: {}", pip_path.display(), e))?;
+            let pip_base = pip_path.parent().unwrap_or(base_dir);
+
+            let px_x = (pip_def.rect[0] * width as f32).round() as i32;
+            let px_y = (pip_def.rect[1] * height as f32).round() as i32;
+            let px_w = ((pip_def.rect[2] * width as f32).round() as u32).max(32);
+            let px_h = ((pip_def.rect[3] * height as f32).round() as u32).max(32);
+
+            let pip_renderer = HeadlessRenderer::new(&pip_scene, pip_base, px_w, px_h)?;
+            pips.push(ActivePip {
+                def: pip_def.clone(),
+                scene: pip_scene,
+                renderer: pip_renderer,
+                px_x,
+                px_y,
+                px_w,
+                px_h,
+            });
+        }
+
         Ok(Self {
             device,
             queue,
@@ -722,6 +774,8 @@ impl HeadlessRenderer {
             opaque_pipeline,
             alpha_pipeline,
             meshes,
+            pips,
+            overlay_engine,
         })
     }
 
@@ -963,6 +1017,57 @@ impl HeadlessRenderer {
         }
         drop(mapped);
         self.readback_buf.unmap();
+
+        // 4. Composite any active Picture-in-Picture sub-scenes
+        for pip in &mut self.pips {
+            let active = pip.def.start.map_or(true, |s| t >= s)
+                && pip.def.end.map_or(true, |e| t <= e);
+            if !active {
+                continue;
+            }
+            let rel_t = (t - pip.def.start.unwrap_or(0.0) + pip.def.time_offset).max(0.0);
+            let pip_t = if pip.def.loop_video && pip.scene.duration > 1e-4 {
+                rel_t.rem_euclid(pip.scene.duration)
+            } else {
+                rel_t.min(pip.scene.duration)
+            };
+
+            let sub_frame = pip.renderer.render_frame(&pip.scene, pip_t)?;
+            let scaled_border = ((pip.def.border as f32) * (self.width as f32 / 540.0))
+                .round()
+                .max(if pip.def.border > 0 { 1.0 } else { 0.0 }) as u32;
+            composite_pip(
+                &mut rgba,
+                self.width,
+                self.height,
+                &sub_frame.rgba,
+                pip.px_w,
+                pip.px_h,
+                pip.px_x,
+                pip.px_y,
+                scaled_border,
+                pip.def.border_color,
+            );
+            if let (Some(label), Some(ov)) = (&pip.def.label, &self.overlay_engine) {
+                ov.draw_pip_label(
+                    &mut rgba,
+                    self.width,
+                    self.height,
+                    label,
+                    pip.px_x,
+                    pip.px_y,
+                    pip.px_w as i32,
+                    pip.px_h as i32,
+                );
+            }
+        }
+
+        // 5. Draw 2D TrueType overlays (badges, banners, scrolling ticker, captions)
+        if let Some(ov) = &self.overlay_engine {
+            if !scene.overlays.is_empty() {
+                ov.draw_overlays(&mut rgba, self.width, self.height, &scene.overlays, t);
+            }
+        }
 
         Ok(FrameResult { rgba, camera: cam })
     }

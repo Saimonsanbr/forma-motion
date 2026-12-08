@@ -1,0 +1,361 @@
+{
+  "duration": 8.0,
+  "fps": 30,
+  "width": 480,
+  "height": 340,
+  "sky": {
+    "top": [0.22, 0.56, 0.92],
+    "horizon": [0.74, 0.88, 0.99],
+    "ground": [0.32, 0.44, 0.24]
+  },
+  "light": {
+    "sun_dir": [0.55, 0.78, 0.45],
+    "sun_color": [1.0, 0.96, 0.88],
+    "sun_intensity": 2.7,
+    "ambient_intensity": 0.58,
+    "shadow_extent": 20.0
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.2,
+      "label": "DASHCAM",
+      "camera": {
+        "mode": "dolly",
+        "from": [0.0, 1.45, 22.0],
+        "to": [0.0, 1.45, 7.0],
+        "target": [0.0, 1.15, -2.0],
+        "fov": 56.0,
+        "easing": "linear"
+      }
+    },
+    {
+      "start": 2.2,
+      "end": 4.8,
+      "label": "IMPACT",
+      "camera": {
+        "mode": "dolly",
+        "from": [5.8, 2.2, 5.2],
+        "to": [4.8, 1.9, 3.6],
+        "target": [0.0, 1.0, 0.8],
+        "fov": 46.0,
+        "easing": "ease_out",
+        "shake": 0.08
+      }
+    },
+    {
+      "start": 4.8,
+      "end": 8.0,
+      "label": "TRAFFIC CAM",
+      "camera": {
+        "mode": "orbit",
+        "target": [0.0, 1.0, 0.8],
+        "radius": 8.2,
+        "radius_to": 7.2,
+        "az_start": -35.0,
+        "az_end": 25.0,
+        "el": 28.0,
+        "fov": 45.0,
+        "easing": "ease_in_out"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "name": "grass",
+      "mesh": { "type": "plane", "size": [120.0, 120.0] },
+      "material": { "color": [0.36, 0.56, 0.24], "roughness": 0.9 }
+    },
+    {
+      "name": "asphalt",
+      "mesh": { "type": "box", "size": [7.2, 0.08, 90.0] },
+      "position": [0.0, 0.04, 10.0],
+      "material": { "color": [0.22, 0.23, 0.26], "roughness": 0.85 }
+    },
+    {
+      "name": "stripe_1",
+      "mesh": { "type": "box", "size": [0.18, 0.09, 2.6] },
+      "position": [0.0, 0.045, 18.0],
+      "material": { "color": [0.95, 0.82, 0.20], "roughness": 0.7 }
+    },
+    {
+      "name": "stripe_2",
+      "mesh": { "type": "box", "size": [0.18, 0.09, 2.6] },
+      "position": [0.0, 0.045, 12.0],
+      "material": { "color": [0.95, 0.82, 0.20], "roughness": 0.7 }
+    },
+    {
+      "name": "stripe_3",
+      "mesh": { "type": "box", "size": [0.18, 0.09, 2.6] },
+      "position": [0.0, 0.045, 6.0],
+      "material": { "color": [0.95, 0.82, 0.20], "roughness": 0.7 }
+    },
+    {
+      "name": "stripe_4",
+      "mesh": { "type": "box", "size": [0.18, 0.09, 2.6] },
+      "position": [0.0, 0.045, -4.0],
+      "material": { "color": [0.95, 0.82, 0.20], "roughness": 0.7 }
+    },
+    {
+      "name": "lamp_1",
+      "mesh": { "type": "cylinder", "radius": 0.1, "height": 4.8, "segs": 10 },
+      "position": [-4.2, 2.4, 8.0],
+      "material": { "color": [0.48, 0.50, 0.54], "metallic": 0.6, "roughness": 0.4 }
+    },
+    {
+      "name": "lamp_2",
+      "mesh": { "type": "cylinder", "radius": 0.1, "height": 4.8, "segs": 10 },
+      "position": [4.2, 2.4, -2.0],
+      "material": { "color": [0.48, 0.50, 0.54], "metallic": 0.6, "roughness": 0.4 }
+    },
+    {
+      "name": "tree_bg_1_trunk",
+      "mesh": { "type": "box", "size": [0.5, 2.4, 0.5] },
+      "position": [-6.5, 1.2, -5.0],
+      "material": { "color": [0.40, 0.25, 0.14], "roughness": 0.85 }
+    },
+    {
+      "name": "tree_bg_1_top",
+      "parent": "tree_bg_1_trunk",
+      "mesh": { "type": "box", "size": [2.4, 2.2, 2.4] },
+      "position": [0.0, 1.9, 0.0],
+      "material": { "color": [0.20, 0.52, 0.20], "roughness": 0.75 }
+    },
+    {
+      "name": "factory_bg",
+      "mesh": { "type": "box", "size": [10.0, 4.5, 6.0] },
+      "position": [-11.5, 2.25, -8.0],
+      "material": { "color": [0.58, 0.60, 0.64], "roughness": 0.7 }
+    },
+    {
+      "name": "factory_chimney",
+      "parent": "factory_bg",
+      "mesh": { "type": "cylinder", "radius": 0.6, "height": 5.0, "segs": 14 },
+      "position": [2.5, 3.8, 0.0],
+      "material": { "color": [0.72, 0.30, 0.24], "roughness": 0.7 }
+    },
+
+    {
+      "name": "truck_root",
+      "position": [-0.4, 0.0, -0.6],
+      "rotation": [0.0, 78.0, 0.0],
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [-0.4, 0.0, -0.6] },
+            { "t": 3.15, "value": [-0.4, 0.0, -0.6], "easing": "linear" },
+            { "t": 3.5, "value": [-0.4, 0.0, -1.3], "easing": "ease_out" }
+          ]
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 0.0, "value": [0.0, 78.0, 0.0] },
+            { "t": 3.15, "value": [0.0, 78.0, 0.0], "easing": "linear" },
+            { "t": 3.45, "value": [0.0, 68.0, -5.0], "easing": "ease_out" },
+            { "t": 4.0, "value": [0.0, 66.0, 0.0], "easing": "ease_in_out" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "truck_bed",
+      "parent": "truck_root",
+      "mesh": { "type": "box", "size": [2.2, 1.5, 3.8] },
+      "position": [0.0, 1.35, -0.6],
+      "material": { "color": [0.88, 0.68, 0.14], "roughness": 0.45, "metallic": 0.15 }
+    },
+    {
+      "name": "truck_cab",
+      "parent": "truck_root",
+      "mesh": { "type": "box", "size": [2.1, 1.75, 1.6] },
+      "position": [0.0, 1.45, 2.2],
+      "material": { "color": [0.92, 0.72, 0.16], "roughness": 0.4, "metallic": 0.15 }
+    },
+    {
+      "name": "truck_windshield",
+      "parent": "truck_cab",
+      "mesh": { "type": "box", "size": [1.85, 0.75, 1.66] },
+      "position": [0.0, 0.28, 0.0],
+      "material": { "color": [0.16, 0.28, 0.38], "roughness": 0.15, "metallic": 0.4 }
+    },
+    {
+      "name": "truck_w1",
+      "parent": "truck_root",
+      "mesh": { "type": "cylinder", "radius": 0.52, "height": 0.36, "segs": 16 },
+      "position": [-1.1, 0.52, 2.1],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.12, 0.12, 0.14], "roughness": 0.85 }
+    },
+    {
+      "name": "truck_w2",
+      "parent": "truck_root",
+      "mesh": { "type": "cylinder", "radius": 0.52, "height": 0.36, "segs": 16 },
+      "position": [1.1, 0.52, 2.1],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.12, 0.12, 0.14], "roughness": 0.85 }
+    },
+    {
+      "name": "truck_w3",
+      "parent": "truck_root",
+      "mesh": { "type": "cylinder", "radius": 0.52, "height": 0.36, "segs": 16 },
+      "position": [-1.1, 0.52, -1.6],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.12, 0.12, 0.14], "roughness": 0.85 }
+    },
+    {
+      "name": "truck_w4",
+      "parent": "truck_root",
+      "mesh": { "type": "cylinder", "radius": 0.52, "height": 0.36, "segs": 16 },
+      "position": [1.1, 0.52, -1.6],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.12, 0.12, 0.14], "roughness": 0.85 }
+    },
+
+    {
+      "name": "car_root",
+      "position": [0.0, 0.0, 22.0],
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [0.0, 0.0, 22.0] },
+            { "t": 3.15, "value": [0.0, 0.0, 1.55], "easing": "linear" },
+            { "t": 3.55, "value": [0.25, 0.45, 2.5], "easing": "ease_out" },
+            { "t": 4.1, "value": [0.35, 0.0, 2.85], "easing": "ease_in" }
+          ]
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 0.0, "value": [0.0, 0.0, 0.0] },
+            { "t": 3.15, "value": [0.0, 0.0, 0.0], "easing": "linear" },
+            { "t": 3.55, "value": [-18.0, -14.0, 8.0], "easing": "ease_out" },
+            { "t": 4.1, "value": [4.0, -18.0, 2.0], "easing": "ease_in" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car_body",
+      "parent": "car_root",
+      "mesh": { "type": "box", "size": [1.75, 0.65, 3.4] },
+      "position": [0.0, 0.68, 0.0],
+      "material": { "color": [0.86, 0.18, 0.22], "roughness": 0.3, "metallic": 0.25 }
+    },
+    {
+      "name": "car_cabin",
+      "parent": "car_root",
+      "mesh": { "type": "box", "size": [1.55, 0.58, 1.65] },
+      "position": [0.0, 1.25, 0.2],
+      "material": { "color": [0.86, 0.18, 0.22], "roughness": 0.3, "metallic": 0.25 }
+    },
+    {
+      "name": "car_glass",
+      "parent": "car_cabin",
+      "mesh": { "type": "box", "size": [1.58, 0.40, 1.45] },
+      "position": [0.0, 0.04, 0.0],
+      "material": { "color": [0.14, 0.24, 0.36], "roughness": 0.15, "metallic": 0.45 }
+    },
+    {
+      "name": "car_w_rl",
+      "parent": "car_root",
+      "mesh": { "type": "cylinder", "radius": 0.36, "height": 0.26, "segs": 14 },
+      "position": [-0.90, 0.36, 1.05],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.10, 0.10, 0.12], "roughness": 0.85 }
+    },
+    {
+      "name": "car_w_rr",
+      "parent": "car_root",
+      "mesh": { "type": "cylinder", "radius": 0.36, "height": 0.26, "segs": 14 },
+      "position": [0.90, 0.36, 1.05],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.10, 0.10, 0.12], "roughness": 0.85 }
+    },
+
+    {
+      "name": "wheel_fly_1",
+      "mesh": { "type": "cylinder", "radius": 0.36, "height": 0.26, "segs": 14 },
+      "position": [-0.9, 0.36, 20.9],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.10, 0.10, 0.12], "roughness": 0.85 },
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [-0.9, 0.36, 20.9] },
+            { "t": 3.15, "value": [-0.9, 0.36, 0.5], "easing": "linear" },
+            { "t": 3.7, "value": [-2.8, 2.2, 2.4], "easing": "ease_out" },
+            { "t": 4.4, "value": [-3.8, 0.22, 3.6], "easing": "ease_in" }
+          ]
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 3.15, "value": [0.0, 0.0, 90.0] },
+            { "t": 4.4, "value": [320.0, 180.0, 10.0], "easing": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wheel_fly_2",
+      "mesh": { "type": "cylinder", "radius": 0.36, "height": 0.26, "segs": 14 },
+      "position": [0.9, 0.36, 20.9],
+      "rotation": [0.0, 0.0, 90.0],
+      "material": { "color": [0.10, 0.10, 0.12], "roughness": 0.85 },
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "position",
+          "keys": [
+            { "t": 0.0, "value": [0.9, 0.36, 20.9] },
+            { "t": 3.15, "value": [0.9, 0.36, 0.5], "easing": "linear" },
+            { "t": 3.75, "value": [2.9, 1.9, 2.9], "easing": "ease_out" },
+            { "t": 4.5, "value": [3.5, 0.22, 4.1], "easing": "ease_in" }
+          ]
+        },
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 3.15, "value": [0.0, 0.0, 90.0] },
+            { "t": 4.5, "value": [-260.0, 140.0, 0.0], "easing": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact_flash",
+      "mesh": { "type": "sphere", "radius": 0.9, "segs": 14 },
+      "position": [0.0, 1.1, 0.8],
+      "scale": [0.01, 0.01, 0.01],
+      "material": {
+        "color": [1.0, 0.65, 0.12],
+        "emissive": [1.0, 0.55, 0.08],
+        "emissive_strength": 3.5,
+        "alpha": 0.78
+      },
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "scale",
+          "keys": [
+            { "t": 0.0, "value": [0.01, 0.01, 0.01] },
+            { "t": 3.12, "value": [0.01, 0.01, 0.01], "easing": "step" },
+            { "t": 3.30, "value": [1.5, 1.4, 1.5], "easing": "ease_out" },
+            { "t": 3.85, "value": [0.01, 0.01, 0.01], "easing": "ease_in" }
+          ]
+        }
+      ]
+    }
+  ]
+}

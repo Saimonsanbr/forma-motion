@@ -1,0 +1,282 @@
+{
+  "duration": 9.0,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "sky": {
+    "top": [0.02, 0.06, 0.26],
+    "horizon": [0.05, 0.18, 0.52],
+    "ground": [0.02, 0.05, 0.18]
+  },
+  "light": {
+    "sun_dir": [0.35, 0.65, 0.75],
+    "sun_color": [1.0, 0.97, 0.94],
+    "sun_intensity": 2.4,
+    "ambient_intensity": 0.65,
+    "shadow_extent": 8.0
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "label": "LIVE STUDIO",
+      "camera": {
+        "mode": "dolly",
+        "from": [0.0, 2.48, 4.25],
+        "target": [0.0, 2.65, 0.0],
+        "fov": 45.0
+      }
+    }
+  ],
+  "pip": [
+    {
+      "scene": "news_accident_pip.json",
+      "rect": [0.05, 0.085, 0.90, 0.36],
+      "start": 0.8,
+      "end": 9.0,
+      "time_offset": 0.0,
+      "loop_video": true,
+      "border": 4,
+      "border_color": [0.92, 0.95, 1.0],
+      "label": "CAM 01 // BAIRRO DAS INDÚSTRIAS - AO VIVO"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "badge",
+      "text": "LIVE",
+      "x": 0.74,
+      "y": 0.022,
+      "font_size": 0.027,
+      "bg": [0.86, 0.08, 0.08],
+      "fg": [1.0, 1.0, 1.0],
+      "pulse_dot": true
+    },
+    {
+      "kind": "badge",
+      "text": "PLANTÃO 24H",
+      "x": 0.05,
+      "y": 0.022,
+      "font_size": 0.024,
+      "bg": [0.08, 0.18, 0.48],
+      "fg": [1.0, 1.0, 1.0],
+      "pulse_dot": false
+    },
+    {
+      "kind": "banner",
+      "text": "CARRO BATE EM CAMINHÃO",
+      "y": 0.875,
+      "height": 0.055,
+      "font_size": 0.022,
+      "bg": [0.97, 0.97, 0.99],
+      "fg": [0.08, 0.09, 0.12],
+      "tag": "URGENTE",
+      "tag_bg": [0.86, 0.08, 0.08],
+      "tag_fg": [1.0, 1.0, 1.0]
+    },
+    {
+      "kind": "ticker",
+      "text": "ACIDENTE ACABOU DE ACONTECER NO BAIRRO DAS INDÚSTRIAS  •  TRÂNSITO LENTO NA REGIÃO  •  ACOMPANHE AS IMAGENS AO VIVO",
+      "y": 0.935,
+      "height": 0.055,
+      "font_size": 0.023,
+      "bg": [0.06, 0.07, 0.11],
+      "fg": [0.96, 0.97, 0.99],
+      "speed": 0.34,
+      "clock": "14:22",
+      "clock_bg": [0.76, 0.08, 0.08]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "studio_wall",
+      "mesh": { "type": "box", "size": [14.0, 10.0, 0.3] },
+      "position": [0.0, 2.5, -3.5],
+      "material": { "color": [0.04, 0.13, 0.38], "roughness": 0.7 }
+    },
+    {
+      "name": "studio_stripe_top",
+      "mesh": { "type": "box", "size": [14.0, 0.18, 0.35] },
+      "position": [0.0, 2.8, -3.4],
+      "material": {
+        "color": [0.18, 0.55, 1.0],
+        "emissive": [0.12, 0.48, 1.0],
+        "emissive_strength": 1.6
+      }
+    },
+    {
+      "name": "studio_stripe_bot",
+      "mesh": { "type": "box", "size": [14.0, 0.14, 0.35] },
+      "position": [0.0, 1.0, -3.4],
+      "material": {
+        "color": [0.90, 0.14, 0.14],
+        "emissive": [0.85, 0.10, 0.10],
+        "emissive_strength": 1.4
+      }
+    },
+    {
+      "name": "news_globe",
+      "mesh": { "type": "sphere", "radius": 1.45, "segs": 16 },
+      "position": [-1.05, 1.65, -2.4],
+      "material": {
+        "color": [0.14, 0.45, 0.95],
+        "emissive": [0.06, 0.25, 0.70],
+        "emissive_strength": 0.8,
+        "roughness": 0.3,
+        "metallic": 0.3
+      },
+      "anim": [
+        {
+          "kind": "keyframes",
+          "prop": "rotation",
+          "keys": [
+            { "t": 0.0, "value": [12.0, 0.0, 15.0] },
+            { "t": 9.0, "value": [12.0, 180.0, 15.0], "easing": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "globe_ring",
+      "parent": "news_globe",
+      "mesh": { "type": "cylinder", "radius": 1.72, "height": 0.08, "segs": 24 },
+      "material": {
+        "color": [0.45, 0.80, 1.0],
+        "emissive": [0.35, 0.72, 1.0],
+        "emissive_strength": 1.6,
+        "alpha": 0.65
+      }
+    },
+
+    {
+      "name": "news_desk",
+      "mesh": { "type": "box", "size": [3.8, 0.8, 1.1] },
+      "position": [0.0, 0.48, 0.65],
+      "material": { "color": [0.14, 0.18, 0.28], "roughness": 0.3, "metallic": 0.4 }
+    },
+    {
+      "name": "desk_accent",
+      "parent": "news_desk",
+      "mesh": { "type": "box", "size": [3.84, 0.08, 1.14] },
+      "position": [0.0, 0.36, 0.0],
+      "material": {
+        "color": [0.88, 0.12, 0.12],
+        "emissive": [0.75, 0.08, 0.08],
+        "emissive_strength": 1.1
+      }
+    },
+
+    {
+      "name": "anchor_root",
+      "position": [0.0, 0.05, 0.0],
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "position",
+          "axis": 1,
+          "amplitude": 0.025,
+          "freq": 1.4
+        }
+      ]
+    },
+    {
+      "name": "anchor_torso",
+      "parent": "anchor_root",
+      "mesh": { "type": "box", "size": [1.05, 1.05, 0.52] },
+      "position": [0.0, 1.25, 0.0],
+      "material": { "color": [0.10, 0.11, 0.14], "roughness": 0.65 }
+    },
+    {
+      "name": "anchor_shirt",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.36, 0.56, 0.06] },
+      "position": [0.0, 0.24, 0.25],
+      "material": { "color": [0.96, 0.96, 0.98], "roughness": 0.5 }
+    },
+    {
+      "name": "anchor_tie",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.11, 0.52, 0.08] },
+      "position": [0.0, 0.20, 0.27],
+      "material": { "color": [0.76, 0.08, 0.10], "roughness": 0.4 }
+    },
+    {
+      "name": "anchor_pocket_sq",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.14, 0.06, 0.04] },
+      "position": [0.28, 0.12, 0.265],
+      "material": { "color": [0.96, 0.96, 0.98], "roughness": 0.5 }
+    },
+    {
+      "name": "anchor_arm_l",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.34, 0.92, 0.38] },
+      "position": [-0.70, 0.02, 0.0],
+      "rotation": [0.0, 0.0, -8.0],
+      "material": { "color": [0.10, 0.11, 0.14], "roughness": 0.65 }
+    },
+    {
+      "name": "anchor_arm_r",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.34, 0.92, 0.38] },
+      "position": [0.70, 0.02, 0.0],
+      "rotation": [0.0, 0.0, 8.0],
+      "material": { "color": [0.10, 0.11, 0.14], "roughness": 0.65 }
+    },
+    {
+      "name": "anchor_head",
+      "parent": "anchor_torso",
+      "mesh": { "type": "box", "size": [0.64, 0.64, 0.60] },
+      "position": [0.0, 0.84, 0.0],
+      "material": { "color": [0.90, 0.72, 0.54], "roughness": 0.55 },
+      "anim": [
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 0,
+          "amplitude": 4.5,
+          "freq": 1.8
+        },
+        {
+          "kind": "oscillate",
+          "prop": "rotation",
+          "axis": 1,
+          "amplitude": 5.5,
+          "freq": 0.65
+        }
+      ]
+    },
+    {
+      "name": "anchor_hair",
+      "parent": "anchor_head",
+      "mesh": { "type": "box", "size": [0.68, 0.19, 0.66] },
+      "position": [0.0, 0.32, 0.0],
+      "material": { "color": [0.22, 0.13, 0.07], "roughness": 0.7 }
+    },
+    {
+      "name": "anchor_hair_side",
+      "parent": "anchor_head",
+      "mesh": { "type": "box", "size": [0.16, 0.24, 0.65] },
+      "position": [-0.28, 0.18, 0.0],
+      "material": { "color": [0.22, 0.13, 0.07], "roughness": 0.7 }
+    },
+    {
+      "name": "anchor_face",
+      "parent": "anchor_head",
+      "mesh": { "type": "quad", "size": [0.56, 0.56] },
+      "position": [0.0, -0.02, 0.315],
+      "material": { "color": [1.0, 1.0, 1.0], "unlit": true },
+      "face_keys": [
+        { "t": 0.0, "face": "talking" },
+        { "t": 0.6, "face": "neutral" },
+        { "t": 1.1, "face": "talking" },
+        { "t": 2.0, "face": "neutral" },
+        { "t": 2.6, "face": "talking" },
+        { "t": 3.9, "face": "surprised" },
+        { "t": 5.4, "face": "talking" },
+        { "t": 6.6, "face": "neutral" },
+        { "t": 7.3, "face": "talking" }
+      ]
+    }
+  ]
+}
